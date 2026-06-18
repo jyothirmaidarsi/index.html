@@ -1,0 +1,174 @@
+<html>
+    <head>
+        <title>FD CALCULATOR </title>
+        <style>
+            *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f3f0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.calculator{
+    width:500px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#28A745;
+    margin-bottom:25px;
+}
+
+.input-selection{
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    color:#28A745;
+    margin-bottom:10px;
+}
+
+input[type="range"]{
+    width:100%;
+    accent-color:#28A745;
+}
+
+span{
+    color:#28A745;
+    font-weight:bold;
+    display:flex;
+    justify-content:end;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#28A745;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#218838;
+}
+
+.output-selection{
+    margin-top:25px;
+    background:#DFF5E1;
+    padding:20px;
+    border-radius:10px;
+}
+
+.output-selection p{
+    display:flex;
+    justify-content:start;
+    margin:12px 0;
+    font-size:16px;
+    color:#333;
+}
+            </style>
+        </head>
+        <body>
+            <div class="calculator">
+                <center>
+                <h1>FD CALCULATOR </h1></center>
+                <table>
+                <div class="input-selection">
+                    <tr><label for="investment"> Total</label></tr>
+                    <input type="range" id="investment" min="1000" max="1000000" step="1000" value="1000000">
+                    <span id="investment-value">1000</span>
+                    </div>
+                <div class="input-selection">
+                   <tr> <label for="interest-rate"> TRate of Interest </label></tr>
+                    <input type="range" id="interest-rate" min="1%" max="18%" step="0.1" value="6.5">
+                    <span id="interest-rate-value">6.6</span>
+                    </div>
+                 <div class="input-selection">
+                    <label for="time-period"> Time Period </label>
+                    <input type="range" id="time-period" min="1" max="65" step="1" value="6">
+                    <span id="time-period-value">6</span>
+                    </div>
+        <button onclick="calculator()">Invest Now</button>
+        <div class="output-selection">
+            <p>Invested Amount:<span id="invested-amount">--</span></p>
+            <p>Estimated Return:<span id="estimated-return">--</span></p>
+            <p>Total Amount:<span id="total-value">--</span></p>
+            </div>
+            </div>
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+
+    const investmentInput = document.getElementById("investment");
+    const interestRateInput = document.getElementById("interest-rate");
+    const timePeriodInput = document.getElementById("time-period");
+
+    investmentInput.addEventListener("input", function () {
+        updatedInvestmentValue(this.value);
+    });
+
+    interestRateInput.addEventListener("input", function () {
+        updatedInterestRateValue(this.value);
+    });
+
+    timePeriodInput.addEventListener("input", function () {
+        updatedTimeperiodValue(this.value);
+    });
+
+    function updatedInvestmentValue(value) {
+        document.getElementById("investment-value").innerText =
+            parseFloat(value).toLocaleString("en-IN");
+    }
+
+    function updatedInterestRateValue(value) {
+        document.getElementById("interest-rate-value").innerText =
+            parseFloat(value).toFixed(1) + "%";
+    }
+
+    function updatedTimeperiodValue(value) {
+        document.getElementById("time-period-value").innerText = value;
+    }
+
+    // Display initial values
+    updatedInvestmentValue(investmentInput.value);
+    updatedInterestRateValue(interestRateInput.value);
+    updatedTimeperiodValue(timePeriodInput.value);
+});
+
+function calculator() {
+
+    const p = parseFloat(document.getElementById("investment").value);
+    const r = parseFloat(document.getElementById("interest-rate").value);
+    const t = parseFloat(document.getElementById("time-period").value);
+
+    const total = p * Math.pow((1 + r / 100), t);
+    const interest = total - p;
+
+    document.getElementById("invested-amount").innerText =
+        p.toLocaleString("en-IN");
+
+    document.getElementById("estimated-return").innerText =
+        Math.round(interest).toLocaleString("en-IN");
+
+    document.getElementById("total-value").innerText =
+        Math.round(total).toLocaleString("en-IN");
+}
+            </script>
+            </body>
+        </html>
